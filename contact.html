@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>입점 · 마케팅 문의하기 - 비유트립</title>
+    <meta name="description" content="비유트립 입점과 인플루언서 마케팅 상담 신청. 남겨 주시면 영업일 기준 24시간 안에 담당자가 연락드려요.">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://woollimcompany.com/favicon.png">
+    <link rel="apple-touch-icon" href="https://woollimcompany.com/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --pink50:  #FFF0F3;
+            --pink100: #FFE1E7;
+            --pink500: #F94669;
+            --pink600: #E8325A;
+            --pink700: #C81E44;
+
+            --grey50:  #f9fafb;
+            --grey100: #f2f4f6;
+            --grey200: #e5e8eb;
+            --grey300: #d1d6db;
+            --grey400: #b0b8c1;
+            --grey500: #8b95a1;
+            --grey600: #6b7684;
+            --grey700: #4e5968;
+            --grey800: #333d4b;
+            --grey900: #191f28;
+
+            --dark-cta: rgba(0, 12, 30, 0.8);
+            --radius-btn: 8px;
+            --radius-card: 20px;
+            --radius-media: 24px;
+            --max: 1120px;
+            --ease: cubic-bezier(.2, .8, .2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+            color: var(--grey700); background: #fff;
+            font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+        }
+        img, video { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; border: 0; background: none; cursor: pointer; color: inherit; }
+        .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+        :focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--pink700); border-radius: 6px; }
+
+        h1, h2, h3, h4 { color: var(--grey900); font-weight: 700; letter-spacing: -0.025em; line-height: 1.35; }
+        .h1 { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.28; }
+        .h2 { font-size: clamp(28px, 3.6vw, 44px); }
+        .lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--grey700); }
+        .eyebrow { display: inline-block; font-size: 15px; font-weight: 600; color: var(--pink700); margin-bottom: 14px; }
+        .accent { color: var(--pink700); }
+
+        /* ---------- 버튼: toss.im 웹 규격 + 누르면 0.96 ---------- */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            height: 46px; padding: 0 20px; border-radius: var(--radius-btn);
+            font-size: 17px; font-weight: 600; white-space: nowrap;
+            transition: transform .12s var(--ease), background-color .15s;
+        }
+        .btn:active { transform: scale(0.96); }
+        .btn-primary { background: var(--pink500); color: #fff; font-weight: 700; }
+        .btn-primary:hover { background: var(--pink600); }
+        .btn-weak { background: var(--pink50); color: var(--pink700); }
+        .btn-weak:hover { background: var(--pink100); }
+        .btn-grey { background: var(--grey100); color: var(--grey800); }
+        .btn-grey:hover { background: var(--grey200); }
+        .btn-sm { height: 40px; padding: 0 16px; font-size: 15px; }
+        .btn-lg { height: 56px; padding: 0 28px; font-size: 18px; border-radius: 12px; }
+
+        section { padding: 140px 0; }
+        .sec-grey { background: var(--grey50); }
+        .sec-head { margin-bottom: 64px; }
+        .sec-head.center { text-align: center; }
+        .sec-head .lead { margin-top: 18px; }
+        .chapter { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--grey600); margin-bottom: 18px; }
+        .chapter b { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--grey900); color: #fff; font-size: 13px; align-items: center; justify-content: center; }
+        @media (max-width: 720px) { section { padding: 96px 0; } .sec-head { margin-bottom: 44px; } }
+
+        /* ---------- 헤더 ---------- */
+        .header { position: fixed; inset: 0 0 auto; z-index: 50; height: 64px;
+            background: rgba(255,255,255,0.96); backdrop-filter: saturate(180%) blur(10px);
+            border-bottom: 1px solid transparent; transition: border-color .2s; }
+        .header.scrolled { border-bottom-color: var(--grey200); }
+        .header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+        .brand { display: flex; align-items: center; gap: 8px; }
+        .brand img { width: 30px; height: 30px; }
+        .brand-name { font-size: 21px; font-weight: 800; color: var(--grey900); letter-spacing: -0.03em; }
+        .brand-name small { font-size: 15px; font-weight: 600; color: var(--pink700); margin-left: 2px; }
+        .nav { display: flex; align-items: center; gap: 4px; }
+        .nav > a, .nav-drop > button { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px;
+            border-radius: 8px; font-size: 15px; font-weight: 500; color: var(--grey700); }
+        .nav > a:hover, .nav-drop > button:hover { background: var(--grey100); color: var(--grey900); }
+        .nav > a.current { color: var(--grey900); font-weight: 700; }
+        .nav-drop > button.current { color: var(--grey900); font-weight: 700; }
+        .nav-menu a[aria-current="page"] { color: var(--pink700); font-weight: 700; background: var(--pink50); }
+        .nav-drop { position: relative; }
+        .nav-drop i { font-size: 10px; color: var(--grey500); }
+        .nav-menu { position: absolute; top: 46px; left: 50%; translate: -50% 0; min-width: 140px; padding: 6px;
+            background: #fff; border: 1px solid var(--grey200); border-radius: 14px;
+            opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, visibility .15s, transform .15s var(--ease); }
+        .nav-drop:hover .nav-menu, .nav-drop:focus-within .nav-menu { opacity: 1; visibility: visible; transform: none; }
+        .nav-menu a { display: block; padding: 10px 12px; border-radius: 8px; font-size: 15px; color: var(--grey700); text-align: center; }
+        .nav-menu a:hover { background: var(--grey100); color: var(--grey900); }
+        .nav .btn { margin-left: 10px; }
+        @media (max-width: 860px) { .nav > a:not(.btn), .nav-drop { display: none; } }
+
+        /* ---------- 모바일 메뉴 ---------- */
+        .m-toggle { display: none; width: 44px; height: 44px; margin-left: 4px; border-radius: 10px; align-items: center; justify-content: center; transition: transform .12s var(--ease), background-color .15s; }
+        .m-toggle:hover { background: var(--grey100); }
+        .m-toggle:active { transform: scale(0.96); }
+        .m-toggle .bars { position: relative; width: 20px; height: 14px; }
+        .m-toggle .bars span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: var(--grey900); transition: transform .25s var(--ease), opacity .2s, top .25s var(--ease); }
+        .m-toggle .bars span:nth-child(1) { top: 0; }
+        .m-toggle .bars span:nth-child(2) { top: 6px; }
+        .m-toggle .bars span:nth-child(3) { top: 12px; }
+        .m-toggle[aria-expanded="true"] .bars span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+        .m-toggle[aria-expanded="true"] .bars span:nth-child(2) { opacity: 0; }
+        .m-toggle[aria-expanded="true"] .bars span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+        .m-menu { position: fixed; inset: 64px 0 0; z-index: 49; background: rgba(0, 12, 30, 0.4); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+        .m-menu.open { opacity: 1; visibility: visible; }
+        .m-panel { background: #fff; padding: 8px 16px 24px; border-radius: 0 0 24px 24px; transform: translateY(-12px); transition: transform .3s var(--ease); max-height: calc(100vh - 64px); overflow-y: auto; }
+        .m-menu.open .m-panel { transform: none; }
+        .m-panel ul { list-style: none; }
+        .m-panel > ul > li > a, .m-group > p { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 12px; border-radius: 12px; font-size: 18px; font-weight: 600; color: var(--grey900); }
+        .m-panel > ul > li > a:active, .m-sub a:active { background: var(--grey100); }
+        .m-panel > ul > li > a i { font-size: 13px; color: var(--grey400); }
+        .m-panel a[aria-current="page"] { color: var(--pink700); }
+        .m-group > p { min-height: 48px; font-size: 14px; font-weight: 600; color: var(--grey600); margin-top: 4px; }
+        .m-sub a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 12px 0 24px; border-radius: 12px; font-size: 17px; font-weight: 500; color: var(--grey800); }
+        .m-sub a i { font-size: 13px; color: var(--grey400); }
+        .m-panel hr { border: 0; height: 1px; background: var(--grey200); margin: 8px 12px; }
+        .m-cta { display: grid; gap: 8px; margin-top: 16px; }
+        .m-cta .btn { width: 100%; height: 52px; font-size: 17px; }
+        body.menu-open { overflow: hidden; }
+        @media (max-width: 860px) { .m-toggle { display: inline-flex; } .nav .btn { margin-left: 0; } }
+        @media (min-width: 861px) { .m-menu { display: none; } }
+
+
+
+        /* =========== 히어로 =========== */
+        .c-hero { padding: 150px 0 64px; text-align: center; }
+        .c-hero h1 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.3; margin-bottom: 18px; }
+        .c-hero .lead { max-width: 30em; margin: 0 auto; }
+        .promise { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 32px; list-style: none; }
+        .promise li { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--grey100); font-size: 15px; font-weight: 600; color: var(--grey800); }
+        .promise li i { color: var(--pink500); font-size: 13px; }
+        .js .rise { opacity: 0; transform: translateY(20px); animation: rise .7s var(--ease) forwards; }
+        .js .rise.d1 { animation-delay: .06s; } .js .rise.d2 { animation-delay: .16s; } .js .rise.d3 { animation-delay: .26s; } .js .rise.d4 { animation-delay: .38s; }
+        @keyframes rise { to { opacity: 1; transform: none; } }
+        @media (max-width: 720px) { .c-hero { padding: 112px 0 44px; } }
+
+        /* =========== 폼 =========== */
+        .c-form-sec { background: var(--grey100); padding: 64px 0 120px; }
+        .c-card { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 28px; padding: 48px; }
+        .fgroup + .fgroup { margin-top: 32px; }
+        .flabel { display: block; font-size: 15px; font-weight: 700; color: var(--grey900); margin-bottom: 10px; }
+        .flabel .req { color: var(--pink700); margin-left: 2px; }
+        .flabel .opt { color: var(--grey600); font-weight: 500; margin-left: 4px; }
+        .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .frow + .frow, .frow + .fgroup, .fgroup + .frow { margin-top: 24px; }
+
+        .svc-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .svc-opt { position: relative; cursor: pointer; }
+        .svc-opt input { position: absolute; opacity: 0; pointer-events: none; }
+        .svc-opt .box { display: block; height: 100%; padding: 20px 20px 18px; border-radius: 18px; border: 2px solid var(--grey200); background: #fff; transition: border-color .2s, background-color .2s, transform .12s var(--ease); }
+        .svc-opt:active .box { transform: scale(0.98); }
+        .svc-opt .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+        .svc-opt b { font-size: 18px; color: var(--grey900); }
+        .svc-opt .ck { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--grey300); display: flex; align-items: center; justify-content: center; flex: none; transition: background-color .2s, border-color .2s; }
+        .svc-opt .ck svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+        .svc-opt small { display: block; font-size: 14px; color: var(--grey600); line-height: 1.55; }
+        .svc-opt input:checked + .box { border-color: var(--pink500); background: var(--pink50); }
+        .svc-opt input:checked + .box .ck { background: var(--pink500); border-color: var(--pink500); }
+        .svc-opt input:checked + .box .ck svg { opacity: 1; }
+        .svc-opt input:focus-visible + .box { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--pink700); }
+
+        .finput { width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1.5px solid var(--grey200); background: var(--grey50);
+            font: inherit; font-size: 16px; color: var(--grey900); transition: border-color .2s, background-color .2s; -webkit-appearance: none; appearance: none; }
+        textarea.finput { height: auto; padding: 16px 18px; line-height: 1.6; resize: vertical; min-height: 128px; }
+        .finput::placeholder { color: var(--grey500); }
+        .finput:focus { outline: none; border-color: var(--pink500); background: #fff; }
+        select.finput { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a1' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 16px center; background-size: 18px; padding-right: 44px; cursor: pointer; }
+        select.finput:invalid { color: var(--grey500); }
+        .tried .finput:invalid, .tried .svc-opts.bad .box { border-color: var(--pink500); }
+        .ferr { display: none; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--pink700); }
+        .tried .finput:invalid ~ .ferr, .tried .svc-opts.bad ~ .ferr { display: block; }
+        .quick-times { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .quick-times button { height: 34px; padding: 0 12px; border-radius: 999px; background: var(--grey100); font-size: 14px; font-weight: 600; color: var(--grey700); transition: background-color .2s, color .2s; }
+        .quick-times button:hover { background: var(--grey200); }
+        .quick-times button:active { transform: scale(0.96); }
+        .quick-times button[aria-pressed="true"] { background: var(--grey900); color: #fff; }
+
+        .consent { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--grey200); }
+        .ck-line { display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 16px; font-weight: 600; color: var(--grey900); }
+        .ck-line input { position: absolute; opacity: 0; pointer-events: none; }
+        .ck-line .ck { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--grey300); display: flex; align-items: center; justify-content: center; flex: none; transition: background-color .2s, border-color .2s; }
+        .ck-line .ck svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+        .ck-line input:checked + .ck { background: var(--pink500); border-color: var(--pink500); }
+        .ck-line input:checked + .ck svg { opacity: 1; }
+        .ck-line input:focus-visible + .ck { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--pink700); }
+        .ck-line .req { color: var(--pink700); }
+        .tried .ck-line input:invalid + .ck { border-color: var(--pink500); }
+        .privacy { margin-top: 12px; }
+        .privacy summary { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--grey600); cursor: pointer; list-style: none; }
+        .privacy summary::-webkit-details-marker { display: none; }
+        .privacy summary i { font-size: 11px; transition: transform .2s; }
+        .privacy[open] summary i { transform: rotate(180deg); }
+        .privacy dl { margin-top: 12px; padding: 16px 18px; border-radius: 14px; background: var(--grey50); font-size: 14px; color: var(--grey700); display: grid; gap: 8px; }
+        .privacy dl div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; }
+        .privacy dt { font-weight: 700; color: var(--grey800); }
+
+        .submit { width: 100%; height: 60px; margin-top: 28px; border-radius: 14px; font-size: 18px; }
+        .submit[disabled] { opacity: .6; cursor: progress; }
+        .submit .spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff; animation: spin .8s linear infinite; display: none; }
+        .submit.loading .spin { display: inline-block; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .send-err { display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--pink50); color: var(--pink700); font-size: 15px; font-weight: 600; text-align: center; }
+        .send-err.on { display: block; }
+        .after-note { margin-top: 14px; text-align: center; font-size: 14px; color: var(--grey600); }
+
+        /* 접수 완료 */
+        .done { display: none; text-align: center; padding: 24px 0 8px; }
+        .done.on { display: block; }
+        .done .ok { width: 72px; height: 72px; margin: 0 auto 24px; border-radius: 50%; background: var(--pink500); display: flex; align-items: center; justify-content: center; }
+        .done .ok svg { width: 34px; height: 34px; stroke: #fff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; }
+        .js .done.on .ok { animation: okpop .55s var(--ease); }
+        .js .done.on .ok svg { animation: okdraw .55s var(--ease) .12s both; }
+        @keyframes okpop { 0% { transform: scale(.4); } 60% { transform: scale(1.1); } 100% { transform: none; } }
+        @keyframes okdraw { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+        .done h2 { font-size: clamp(26px, 3vw, 32px); margin-bottom: 12px; }
+        .done p { font-size: 17px; }
+        .done .next { list-style: none; max-width: 420px; margin: 32px auto 0; text-align: left; display: grid; gap: 10px; }
+        .done .next li { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--grey50); font-size: 15px; color: var(--grey800); }
+        .done .next li span { width: 26px; height: 26px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--grey900); flex: none; }
+        .done .acts { display: flex; justify-content: center; gap: 8px; margin-top: 32px; flex-wrap: wrap; }
+
+        @media (max-width: 720px) {
+            .c-form-sec { padding: 40px 0 96px; }
+            .c-card { padding: 28px 20px; border-radius: 22px; }
+            .frow, .svc-opts { grid-template-columns: 1fr; }
+            .privacy dl div { grid-template-columns: 1fr; gap: 2px; }
+        }
+
+        /* ---------- 퀵 메뉴 ---------- */
+        .quick { position: fixed; right: 24px; top: 50%; translate: 0 -50%; z-index: 40; display: flex; flex-direction: column; gap: 8px;
+            opacity: 0; visibility: hidden; transform: translateX(8px); transition: opacity .25s, visibility .25s, transform .25s var(--ease); }
+        .quick.show { opacity: 1; visibility: visible; transform: none; }
+        .quick a, .quick button { width: 80px; padding: 16px 8px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+            font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; background: #fff; color: var(--grey800); border: 1px solid var(--grey200);
+            transition: transform .12s var(--ease), background-color .15s; }
+        .quick a:hover, .quick button:hover { background: var(--grey50); }
+        .quick a:active, .quick button:active { transform: scale(0.96); }
+        .quick .q-main { background: var(--pink500); color: #fff; border-color: var(--pink500); }
+        .quick .q-main:hover { background: var(--pink600); }
+        .quick .q-top { color: var(--grey600); font-size: 12px; letter-spacing: .08em; padding: 12px 8px; }
+        @media (max-width: 900px) {
+            .quick { right: 12px; top: auto; bottom: 16px; translate: 0 0; flex-direction: row; transform: translateY(8px); }
+            .quick a, .quick button { width: auto; flex-direction: row; padding: 0 18px; height: 48px; border-radius: 999px; font-size: 14px; }
+            .quick .q-top { display: none; }
+        }
+
+        /* ---------- 푸터 ---------- */
+        .footer { background: var(--grey50); border-top: 1px solid var(--grey200); padding: 56px 0 64px; font-size: 14px; color: var(--grey700); }
+        .footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+        .footer .brand { margin-bottom: 18px; }
+        .footer p { line-height: 1.8; }
+        .footer .sep { color: var(--grey300); margin: 0 8px; }
+        .store { display: flex; gap: 8px; margin-top: 18px; }
+        .store a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 8px; background: var(--dark-cta); color: #fff; font-size: 13px; font-weight: 600; }
+        .store a:active { transform: scale(0.96); }
+        @media (max-width: 900px) { .footer { padding-bottom: 104px; } }
+
+        /* ---------- 스크롤 등장 (JS 없으면 그대로 보임) ---------- */
+        .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0s); }
+        .js .reveal.in { opacity: 1; transform: none; }
+
+        /* =========================================================
+           섹션 테마 + 스크롤 색 전환
+           · 이야기가 꺾이는 곳(起의 고민, 轉의 반전)만 어둡게
+           · JS가 켜져 있고 모션을 허용하면: 섹션 배경을 비우고 페이지 바탕이 부드럽게 바뀜
+             → 지금 읽는 섹션만 또렷하고 다른 색 섹션은 흐려짐
+           · JS가 없거나 모션 줄이기면: 섹션마다 고정 배경색
+           ========================================================= */
+        section[data-theme="soft"] { background: var(--grey100); }
+        section[data-theme="dark"] { background: var(--grey900); color: var(--grey400); }
+        section[data-theme="pink"] { background: var(--pink50); }
+        section[data-theme="dark"] h2, section[data-theme="dark"] h3 { color: #fff; }
+        section[data-theme="dark"] .eyebrow { color: #FF8FA6; }
+        section[data-theme="dark"] .lead { color: var(--grey300); }
+        @media (prefers-reduced-motion: no-preference) {
+            body { transition: background-color .7s var(--ease); }
+            .js section[data-theme] { background: transparent; transition: opacity .6s var(--ease); }
+            .js section[data-theme].dim { opacity: .12; }
+            .header { transition: border-color .2s, background-color .7s var(--ease); }
+        }
+        /* 어두운 구간에서는 헤더도 어둡게 */
+        body[data-bg="dark"] .header { background: rgba(25, 31, 40, 0.94); border-bottom-color: transparent; }
+        body[data-bg="dark"] .brand-name { color: #fff; }
+        body[data-bg="dark"] .nav > a, body[data-bg="dark"] .nav-drop > button { color: var(--grey400); }
+        body[data-bg="dark"] .nav > a:hover, body[data-bg="dark"] .nav-drop > button:hover { background: rgba(255,255,255,.08); color: #fff; }
+        body[data-bg="dark"] .nav > a.current { color: #fff; }
+        body[data-bg="dark"] .m-toggle:hover { background: rgba(255,255,255,.08); }
+        body[data-bg="dark"] .m-toggle .bars span { background: #fff; }
+
+        /* 起: 고민 문장 (어두운 배경) */
+        section[data-theme="dark"] .scrolly-q { color: var(--grey400); }
+        section[data-theme="dark"] .scrolly-lines li { color: #fff; }
+        section[data-theme="dark"] .scrolly-lines li.pink { color: #FF8FA6; }
+        .js section[data-theme="dark"] .scrolly-lines li { color: var(--grey700); }
+        .js section[data-theme="dark"] .scrolly-lines li.on { color: #fff; }
+        .js section[data-theme="dark"] .scrolly-lines li.on.pink { color: #FF8FA6; }
+
+        /* 承: 회색 바탕 위 요소는 흰색으로 */
+        section[data-theme="soft"] .j-step .owner, section[data-theme="soft"] .chip { background: #fff; }
+        section[data-theme="soft"] .j-rail { background: var(--grey300); }
+
+        /* 轉: 비용 반전 (어두운 배경) */
+        section[data-theme="dark"] .costs, section[data-theme="dark"] .cost { border-color: rgba(255,255,255,.12); }
+        section[data-theme="dark"] .cost .what { color: var(--grey600); }
+        .js section[data-theme="dark"] .cost .what { color: #fff; }
+        .js section[data-theme="dark"] .cost.in .what { color: var(--grey600); }
+        section[data-theme="dark"] .cost .now { color: #FF8FA6; }
+        section[data-theme="dark"] .twist { background: var(--pink500); }
+        section[data-theme="dark"] .twist p.small { color: #fff; font-weight: 600; }
+        section[data-theme="dark"] .twist p.big em { color: #fff; box-shadow: inset 0 -0.38em 0 rgba(255,255,255,.28); }
+
+        /* 結: 결과 숫자 (연핑크 바탕) */
+        section[data-theme="pink"] .stat { background: #fff; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .js .reveal { opacity: 1; transform: none; transition: none; }
+            .btn, .quick, .m-menu, .m-panel, .m-toggle .bars span { transition: none; }
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+            .js .rise { animation: none; opacity: 1; transform: none; }
+            .js .done.on .ok, .js .done.on .ok svg, .submit .spin { animation: none; }
+        }
+    </style>
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+    <header class="header" id="main-header">
+        <div class="wrap">
+            <a href="index.html" class="brand" aria-label="비유트립 홈">
+                <img src="logo.png" alt="" width="30" height="30">
+                <span class="brand-name">beyoutrip</span>
+            </a>
+            <nav class="nav" aria-label="주 메뉴">
+                <a href="index.html">회사소개</a>
+                <div class="nav-drop">
+                    <button type="button" aria-haspopup="true">마케팅서비스 <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="nav-menu">
+                        <a href="attract.html">고객유치</a>
+                        <a href="agency.html">마케팅대행</a>
+                    </div>
+                </div>
+                <a href="column.html">칼럼</a>
+                <a href="contact.html" class="current" aria-current="page">문의하기</a>
+                <a href="contact.html" class="btn btn-weak btn-sm">무료로 입점하기</a>
+                <button type="button" class="m-toggle" id="m-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="m-menu">
+                    <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 모바일 메뉴 -->
+    <div class="m-menu" id="m-menu" aria-hidden="true">
+        <nav class="m-panel" aria-label="모바일 메뉴">
+            <ul>
+                <li><a href="index.html">회사소개 <i class="fa-solid fa-chevron-right"></i></a></li>
+                <li class="m-group">
+                    <p>마케팅서비스</p>
+                    <ul class="m-sub">
+                        <li><a href="attract.html">고객유치 <i class="fa-solid fa-chevron-right"></i></a></li>
+                        <li><a href="agency.html">마케팅대행 <i class="fa-solid fa-chevron-right"></i></a></li>
+                    </ul>
+                </li>
+                <li><hr></li>
+                <li><a href="column.html">칼럼 <i class="fa-solid fa-chevron-right"></i></a></li>
+                <li><a href="contact.html" aria-current="page">문의하기 <i class="fa-solid fa-chevron-right"></i></a></li>
+            </ul>
+            <div class="m-cta">
+                <a href="contact.html?type=attract" class="btn btn-primary">무료로 입점 신청하기</a>
+                <a href="https://pf.kakao.com/_xcVewn" target="_blank" rel="noopener" class="btn btn-grey">카톡으로 먼저 물어보기</a>
+            </div>
+        </nav>
+    </div>
+
+
+
+    <main>
+        <section class="c-hero" id="hero">
+            <div class="wrap">
+                <span class="eyebrow rise d1">1분이면 충분해요</span>
+                <h1 class="rise d2">외국인 손님 맞이,<br><span class="accent">상담부터</span> 편하게 시작하세요</h1>
+                <p class="lead rise d3">아래 내용을 남겨 주시면 영업일 기준 24시간 안에 담당자가 연락드려요.</p>
+                <ul class="promise rise d4">
+                    <li><i class="fa-solid fa-check"></i>상담은 무료예요</li>
+                    <li><i class="fa-solid fa-check"></i>바로 계약하지 않아요</li>
+                    <li><i class="fa-solid fa-check"></i>24시간 안에 연락드려요</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="c-form-sec">
+            <div class="wrap">
+                <div class="c-card">
+                    <!-- 구글 스프레드시트 연동: 각 입력칸의 name 값은 바꾸지 마세요 -->
+                    <form id="contactForm" novalidate>
+                        <div class="fgroup">
+                            <span class="flabel" id="svcLabel">어떤 서비스가 궁금하세요?<span class="req">*</span></span>
+                            <div class="svc-opts" role="radiogroup" aria-labelledby="svcLabel" id="svcOpts">
+                                <label class="svc-opt">
+                                    <input type="radio" name="service_type" value="고객유치" required>
+                                    <span class="box">
+                                        <span class="top"><b>비유트립 입점</b><span class="ck"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7.5"/></svg></span></span>
+                                        <small>입점료 0원. 외국인 손님이 와서 결제했을 때만 수수료가 생겨요.</small>
+                                    </span>
+                                </label>
+                                <label class="svc-opt">
+                                    <input type="radio" name="service_type" value="마케팅대행">
+                                    <span class="box">
+                                        <span class="top"><b>인플루언서 마케팅</b><span class="ck"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7.5"/></svg></span></span>
+                                        <small>현지 인플루언서의 제품 · 방문 체험단으로 먼저 알려요.</small>
+                                    </span>
+                                </label>
+                            </div>
+                            <p class="ferr">서비스를 하나 골라 주세요.</p>
+                        </div>
+
+                        <div class="frow" style="margin-top:32px">
+                            <div>
+                                <label for="company" class="flabel">상호명<span class="req">*</span></label>
+                                <input type="text" id="company" name="company" class="finput" placeholder="예) 비유피부과" required autocomplete="organization">
+                                <p class="ferr">상호명을 입력해 주세요.</p>
+                            </div>
+                            <div>
+                                <label for="industry" class="flabel">업종<span class="req">*</span></label>
+                                <input type="text" id="industry" name="industry" class="finput" placeholder="예) 피부과, 네일샵, 음식점" required>
+                                <p class="ferr">업종을 입력해 주세요.</p>
+                            </div>
+                        </div>
+
+                        <div class="frow">
+                            <div>
+                                <label for="name" class="flabel">담당자 이름<span class="req">*</span></label>
+                                <input type="text" id="name" name="name" class="finput" placeholder="이름을 입력해 주세요" required autocomplete="name">
+                                <p class="ferr">이름을 입력해 주세요.</p>
+                            </div>
+                            <div>
+                                <label for="position" class="flabel">직함<span class="req">*</span></label>
+                                <input type="text" id="position" name="position" class="finput" placeholder="예) 원장, 대표, 실장" required autocomplete="organization-title">
+                                <p class="ferr">직함을 입력해 주세요.</p>
+                            </div>
+                        </div>
+
+                        <div class="frow">
+                            <div>
+                                <label for="phone" class="flabel">연락처<span class="req">*</span></label>
+                                <input type="tel" id="phone" name="phone" class="finput" placeholder="010-0000-0000" required inputmode="numeric" autocomplete="tel" pattern="[0-9\-]{9,13}" maxlength="13">
+                                <p class="ferr">연락 가능한 번호를 입력해 주세요.</p>
+                            </div>
+                            <div>
+                                <label for="call_time" class="flabel">통화 편한 시간<span class="req">*</span></label>
+                                <input type="text" id="call_time" name="call_time" class="finput" placeholder="예) 오후 2시 ~ 5시" required>
+                                <div class="quick-times" id="quickTimes" aria-label="자주 쓰는 시간 바로 넣기">
+                                    <button type="button" aria-pressed="false">오전</button>
+                                    <button type="button" aria-pressed="false">점심시간</button>
+                                    <button type="button" aria-pressed="false">오후</button>
+                                    <button type="button" aria-pressed="false">저녁</button>
+                                    <button type="button" aria-pressed="false">언제든 괜찮아요</button>
+                                </div>
+                                <p class="ferr">통화 편한 시간을 알려 주세요.</p>
+                            </div>
+                        </div>
+
+                        <div class="fgroup">
+                            <label for="source" class="flabel">비유트립은 어떻게 알게 되셨어요?<span class="req">*</span></label>
+                            <select id="source" name="source" class="finput" required>
+                                <option value="" disabled selected>골라 주세요</option>
+                                <option value="구글 검색">구글 검색</option>
+                                <option value="네이버 검색">네이버 검색</option>
+                                <option value="인스타그램">인스타그램 / SNS</option>
+                                <option value="지인 추천">지인 추천</option>
+                                <option value="기타">기타</option>
+                            </select>
+                            <p class="ferr">하나 골라 주세요.</p>
+                        </div>
+
+                        <div class="fgroup">
+                            <label for="message" class="flabel">궁금한 점<span class="opt">(선택)</span></label>
+                            <textarea id="message" name="message" class="finput" rows="5" placeholder="예) 중국 손님을 늘리고 싶어요. 수수료가 궁금해요."></textarea>
+                        </div>
+
+                        <div class="consent">
+                            <label class="ck-line">
+                                <input type="checkbox" id="agree" required>
+                                <span class="ck"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7.5"/></svg></span>
+                                <span>개인정보 수집 · 이용에 동의해요<span class="req">*</span></span>
+                            </label>
+                            <details class="privacy">
+                                <summary>내용 보기 <i class="fa-solid fa-chevron-down"></i></summary>
+                                <dl>
+                                    <div><dt>수집 항목</dt><dd>상호명, 업종, 담당자 이름, 직함, 연락처, 통화 편한 시간, 문의 내용</dd></div>
+                                    <div><dt>이용 목적</dt><dd>상담 신청 확인과 연락</dd></div>
+                                    <div><dt>보유 기간</dt><dd>상담 목적을 이룬 뒤 지체 없이 파기해요</dd></div>
+                                    <div><dt>동의 거부</dt><dd>동의하지 않을 수 있지만, 그러면 상담 신청을 할 수 없어요</dd></div>
+                                </dl>
+                            </details>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary submit" id="submitBtn"><span class="spin" aria-hidden="true"></span><span class="lbl">무료 상담 신청하기</span></button>
+                        <p class="send-err" id="sendErr" role="alert">접수 중에 문제가 생겼어요. 잠시 뒤 다시 시도하시거나 카톡으로 문의해 주세요.</p>
+                        <p class="after-note">신청해도 바로 계약되지 않아요. 상담 후에 천천히 결정하세요.</p>
+                    </form>
+
+                    <div class="done" id="done" role="status" aria-live="polite" tabindex="-1">
+                        <span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7.5"/></svg></span>
+                        <h2>상담 신청이 접수됐어요</h2>
+                        <p>영업일 기준 24시간 안에 담당자가 연락드릴게요.</p>
+                        <ol class="next">
+                            <li><span>1</span>담당자가 남겨 주신 시간에 전화드려요</li>
+                            <li><span>2</span>매장과 목표에 맞는 방법을 함께 정해요</li>
+                            <li><span>3</span>충분히 보고 결정하시면 그때 시작해요</li>
+                        </ol>
+                        <div class="acts">
+                            <a href="index.html" class="btn btn-grey">홈으로</a>
+                            <a href="https://pf.kakao.com/_xcVewn" target="_blank" rel="noopener" class="btn btn-primary">급하면 카톡으로 물어보기</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <nav class="quick" aria-label="빠른 메뉴">
+        <a class="q-main" href="https://pf.kakao.com/_xcVewn" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4c-1.3 0-2.6-.3-3.7-.8L3 21l1.9-5.1A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/></svg>
+            카톡상담
+        </a>
+        <a href="https://www.instagram.com/beyoutrip_business/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://blog.naver.com/y6gaao" target="_blank" rel="noopener">Blog</a>
+        <button class="q-top" type="button" aria-label="맨 위로">TOP</button>
+    </nav>
+
+    <footer class="footer">
+        <div class="wrap">
+            <div>
+                <div class="brand">
+                    <img src="logo.png" alt="" width="26" height="26">
+                    <span class="brand-name" style="font-size:18px">beyoutrip</span>
+                </div>
+                <p>주식회사 울림기획</p>
+                <p>대표 유동현<span class="sep">|</span>사업자등록번호 470-88-02864</p>
+                <p>주소: 서울 금천구 가산디지털2로 135 가산 어반워크 1차 A동 19층</p>
+            </div>
+            <div>
+                <p>외국인 고객용 비유트립 앱</p>
+                <div class="store">
+                    <a href="https://apps.apple.com/pk/app/beyoutrip-korea-beauty-travel/id6781989167" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Store</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.sangseung.beyoutrip&pli=1" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Google Play</a>
+                </div>
+                <p style="margin-top:18px">© 2026 beyoutrip. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script>
+    (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var header = document.getElementById('main-header');
+        var hasIO = 'IntersectionObserver' in window;
+        function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
+        window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+        // 모바일 메뉴
+        var mBtn = document.getElementById('m-toggle'), mMenu = document.getElementById('m-menu');
+        function setMenu(open) {
+            mBtn.setAttribute('aria-expanded', open);
+            mBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+            mMenu.classList.toggle('open', open);
+            mMenu.setAttribute('aria-hidden', !open);
+            document.body.classList.toggle('menu-open', open);
+            header.classList.toggle('scrolled', open || window.scrollY > 8);
+            if (open) { var f = mMenu.querySelector('a'); if (f) f.focus({ preventScroll: true }); }
+        }
+        if (mBtn && mMenu) {
+            mBtn.addEventListener('click', function () { setMenu(mBtn.getAttribute('aria-expanded') !== 'true'); });
+            mMenu.addEventListener('click', function (e) { if (e.target === mMenu || e.target.closest('a')) setMenu(false); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && mMenu.classList.contains('open')) { setMenu(false); mBtn.focus(); }
+            });
+            window.addEventListener('resize', function () { if (window.innerWidth > 860 && mMenu.classList.contains('open')) setMenu(false); });
+        }
+
+        // 퀵 메뉴
+        var quick = document.querySelector('.quick'), hero = document.getElementById('hero');
+        if (quick && hero && hasIO) {
+            new IntersectionObserver(function (e) { quick.classList.toggle('show', !e[0].isIntersecting); }).observe(hero);
+        } else if (quick) { quick.classList.add('show'); }
+        var top = document.querySelector('.q-top');
+        if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+
+        var form = document.getElementById('contactForm');
+
+        // 다른 페이지에서 넘어오면 서비스 미리 선택 (?type=attract | agency)
+        var type = new URLSearchParams(location.search).get('type');
+        var pre = { attract: '고객유치', agency: '마케팅대행' }[type];
+        if (pre) { var r = form.querySelector('input[name="service_type"][value="' + pre + '"]'); if (r) r.checked = true; }
+
+        // 통화 시간 빠른 선택
+        var ct = document.getElementById('call_time'), qbtns = document.querySelectorAll('#quickTimes button');
+        qbtns.forEach(function (b) {
+            b.addEventListener('click', function () {
+                ct.value = b.textContent;
+                qbtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            });
+        });
+        ct.addEventListener('input', function () { qbtns.forEach(function (x) { x.setAttribute('aria-pressed', x.textContent === ct.value ? 'true' : 'false'); }); });
+
+        // 연락처 하이픈 자동
+        var ph = document.getElementById('phone');
+        ph.addEventListener('input', function () {
+            var d = ph.value.replace(/\D/g, '').slice(0, 11), o = d;
+            if (d.startsWith('02')) { if (d.length > 2) o = d.slice(0, 2) + '-' + d.slice(2); if (d.length > 5) o = d.slice(0, 2) + '-' + d.slice(2, d.length - 4) + '-' + d.slice(-4); }
+            else { if (d.length > 3) o = d.slice(0, 3) + '-' + d.slice(3); if (d.length > 7) o = d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4); }
+            ph.value = o;
+        });
+
+        // 제출 (기존 구글 스프레드시트 연동 그대로)
+        var svcOpts = document.getElementById('svcOpts'), btn = document.getElementById('submitBtn'), err = document.getElementById('sendErr');
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            form.classList.add('tried');
+            var svcOk = !!form.querySelector('input[name="service_type"]:checked');
+            svcOpts.classList.toggle('bad', !svcOk);
+            if (!svcOk || !form.checkValidity()) {
+                var first = !svcOk ? svcOpts : form.querySelector(':invalid');
+                if (first) { first.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); if (first.focus) first.focus({ preventScroll: true }); }
+                return;
+            }
+            err.classList.remove('on');
+            btn.disabled = true; btn.classList.add('loading'); btn.querySelector('.lbl').textContent = '보내는 중이에요';
+
+            var formData = new FormData(form);
+            var scriptUrl = 'https://script.google.com/macros/s/AKfycbyz_Dfou_9nzJAFT3sRe4jzeZoFwJTEWHvrv0igNjMVifTIDBIRcIpF8J2kCrfIf15Nsw/exec';
+
+            fetch(scriptUrl, { method: 'POST', body: formData })
+                .then(function () {
+                    form.style.display = 'none';
+                    var done = document.getElementById('done');
+                    done.classList.add('on');
+                    done.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+                    done.focus({ preventScroll: true });
+                })
+                .catch(function (error) {
+                    err.classList.add('on');
+                    console.error('Error!', error && error.message);
+                })
+                .finally(function () {
+                    btn.disabled = false; btn.classList.remove('loading'); btn.querySelector('.lbl').textContent = '무료 상담 신청하기';
+                });
+        });
+        form.querySelectorAll('input[name="service_type"]').forEach(function (r) {
+            r.addEventListener('change', function () { svcOpts.classList.remove('bad'); });
+        });
+    })();
+    </script>
+</body>
+</html>
