@@ -658,7 +658,7 @@
             btn.disabled = true; btn.classList.add('loading'); btn.querySelector('.lbl').textContent = '보내는 중이에요';
 
             var formData = new FormData(form);
-            var scriptUrl = 'https://script.google.com/macros/s/AKfycbyz_Dfou_9nzJAFT3sRe4jzeZoFwJTEWHvrv0igNjMVifTIDBIRcIpF8J2kCrfIf15Nsw/exec';
+            var scriptUrl = 'https://script.google.com/macros/s/AKfycbyuSz93ZqVHCMfK0Uo6ZMFocdDnAlO0lNtkUlhB5POW1NnBEDXdN-iZsu9hrsJgO6U2Pg/exec';
 
             fetch(scriptUrl, { method: 'POST', body: formData })
                 .then(function () {
